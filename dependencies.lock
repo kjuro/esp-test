@@ -40,6 +40,6 @@ dependencies:
 direct_dependencies:
 - espressif/button
 - espressif/led_strip
-manifest_hash: 1c3c34b45460f5e77525082ffedde38ad501a67c02808f08848d498909c27d37
+manifest_hash: 37b57986f9965d99c17c19f5dae659c3f6dbe4ceebd411d604a19ad2757358b8
 target: esp32c6
 version: 3.0.0

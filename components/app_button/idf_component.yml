@@ -1,0 +1,4 @@
+dependencies:
+  espressif/button:
+    version: ^4.2.3
+    require: private
