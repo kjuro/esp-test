@@ -3,12 +3,16 @@
 #include "button.h"
 #include "rgb_led.h"
 #include "led.h"
+#include "dht11.h"
+#include "freertos/FreeRTOS.h"
+#include "freertos/task.h"
 
 static const char *TAG = "test";
 
 #define RGB_LED_GPIO GPIO_NUM_8
 #define BUTTON_GPIO GPIO_NUM_22
 #define LED_GPIO GPIO_NUM_5
+#define DHT11_GPIO GPIO_NUM_4
 
 #define log ESP_LOGI
 
@@ -51,6 +55,9 @@ void app_main(void)
     configure_rgb_led(RGB_LED_GPIO);
     configure_button(BUTTON_GPIO, button_click_cb, button_double_click_cb);
 
-    led_on(led);
-
+    while (1) {
+        dht11_log(DHT11_GPIO);
+        led_toggle(led);
+        vTaskDelay(pdMS_TO_TICKS(10000));
+    }
 }
