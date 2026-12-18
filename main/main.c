@@ -10,6 +10,8 @@ static const char *TAG = "test";
 #define BUTTON_GPIO GPIO_NUM_22
 #define LED_GPIO GPIO_NUM_5
 
+#define log ESP_LOGI
+
 static size_t s_color_index = 0;
 static const char *const s_color_names[] = {"black", "red", "green", "blue"};
 
@@ -33,13 +35,13 @@ static void button_click_cb(void *arg, void *usr_data)
 {
     s_color_index = (s_color_index + 1) % (sizeof(s_color_names) / sizeof(s_color_names[0]));
     update_led();
-    ESP_LOGI(TAG, "LED color: %s", s_color_names[s_color_index]);
+    log(TAG, "LED color: %s", s_color_names[s_color_index]);
 }
 
 static void button_double_click_cb(void *arg, void *usr_data)
 {
     led_toggle(led);
-    ESP_LOGI(TAG, "BUTTON_DOUBLE_CLICK");
+    log(TAG, "BUTTON_DOUBLE_CLICK");
 }
 
 void app_main(void)
