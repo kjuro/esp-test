@@ -12,6 +12,8 @@
 
 struct led_t {
     ledc_channel_t channel;
+    uint8_t intensity;      // current intensity in percent
+    uint8_t last_intensity; // last non-zero intensity, restored by led_toggle
 };
 
 static bool s_timer_configured = false;
@@ -72,6 +74,7 @@ esp_err_t led_new(gpio_num_t gpio_num, led_handle_t *out_led)
         return ESP_ERR_NO_MEM;
     }
     led->channel = (ledc_channel_t)channel;
+    led->last_intensity = 100;
 
     const ledc_channel_config_t channel_cfg = {
         .gpio_num = gpio_num,
@@ -118,5 +121,20 @@ esp_err_t led_set_intensity(led_handle_t led, uint8_t percent)
     if (led == NULL || percent > 100) {
         return ESP_ERR_INVALID_ARG;
     }
-    return set_duty(led, (uint32_t)percent * LED_MAX_DUTY / 100);
+    esp_err_t err = set_duty(led, (uint32_t)percent * LED_MAX_DUTY / 100);
+    if (err == ESP_OK) {
+        led->intensity = percent;
+        if (percent > 0) {
+            led->last_intensity = percent;
+        }
+    }
+    return err;
+}
+
+esp_err_t led_toggle(led_handle_t led)
+{
+    if (led == NULL) {
+        return ESP_ERR_INVALID_ARG;
+    }
+    return led_set_intensity(led, led->intensity > 0 ? 0 : led->last_intensity);
 }

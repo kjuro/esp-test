@@ -26,7 +26,8 @@
   "idf.currentSetup": "/home/jurok/.espressif/v6.1.1/esp-idf",
   "idf.toolsPath": "/home/jurok/.espressif/tools",
   "idf.customExtraVars": {
-    "IDF_TARGET": "esp32c6"
+    "IDF_TARGET": "esp32c6",
+    "ADF_PATH": "/home/jurok/.espressif/tools/esp-adf"
   },
   "clangd.path": "/home/jurok/.espressif/tools/esp-clangd/esp-21.1.3_20260408/esp-clangd/bin/clangd",
   "clangd.arguments": [

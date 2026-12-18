@@ -2,14 +2,18 @@
 #include "esp_log.h"
 #include "button.h"
 #include "rgb_led.h"
+#include "led.h"
 
 static const char *TAG = "test";
 
 #define RGB_LED_GPIO GPIO_NUM_8
 #define BUTTON_GPIO GPIO_NUM_22
+#define LED_GPIO GPIO_NUM_5
 
 static size_t s_color_index = 0;
 static const char *const s_color_names[] = {"black", "red", "green", "blue"};
+
+led_handle_t led;
 
 static const uint8_t s_led_colors[][3] = {
     {0, 0, 0},
@@ -34,13 +38,17 @@ static void button_click_cb(void *arg, void *usr_data)
 
 static void button_double_click_cb(void *arg, void *usr_data)
 {
+    led_toggle(led);
     ESP_LOGI(TAG, "BUTTON_DOUBLE_CLICK");
 }
 
 void app_main(void)
 {
+    
+    led_new(LED_GPIO, &led);
     configure_rgb_led(RGB_LED_GPIO);
-
     configure_button(BUTTON_GPIO, button_click_cb, button_double_click_cb);
+
+    led_on(led);
 
 }

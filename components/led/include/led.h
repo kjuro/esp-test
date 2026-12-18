@@ -23,5 +23,8 @@ esp_err_t led_on(led_handle_t led);
 /** @brief Turn the LED off. */
 esp_err_t led_off(led_handle_t led);
 
+/** @brief Turn the LED off if it is lit, otherwise on at its last non-zero intensity. */
+esp_err_t led_toggle(led_handle_t led);
+
 /** @brief Set LED intensity (PWM duty) in percent, 0-100. */
 esp_err_t led_set_intensity(led_handle_t led, uint8_t percent);
