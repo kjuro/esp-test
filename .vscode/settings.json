@@ -24,6 +24,7 @@
   ],
   "idf.port": "/dev/ttyACM0",
   "idf.currentSetup": "/home/jurok/.espressif/v6.1.1/esp-idf",
+  "idf.toolsPath": "/home/jurok/.espressif/tools",
   "idf.customExtraVars": {
     "IDF_TARGET": "esp32c6"
   },
